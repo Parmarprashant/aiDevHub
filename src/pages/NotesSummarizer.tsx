@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Copy, Check, Download } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card, TextArea } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -135,8 +135,8 @@ Organize the summary into logical sections with explanations.`;
             {loading ? (
               <LoadingSkeleton lines={8} />
             ) : summary ? (
-              <div className="prose prose-invert max-w-none">
-                <ReactMarkdown>{summary}</ReactMarkdown>
+              <div>
+                <Markdown>{summary}</Markdown>
               </div>
             ) : (
               <EmptyState

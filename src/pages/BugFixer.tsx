@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Bug, Copy, Check } from 'lucide-react';
 import Editor from '@monaco-editor/react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card, TextArea } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -126,8 +126,8 @@ Provide the response in the following format:
             {loading ? (
               <LoadingSkeleton lines={5} />
             ) : explanation ? (
-              <div className="prose prose-invert max-w-none">
-                <ReactMarkdown>{explanation}</ReactMarkdown>
+              <div>
+                <Markdown>{explanation}</Markdown>
               </div>
             ) : (
               <p className="text-muted">Submit code to see analysis</p>

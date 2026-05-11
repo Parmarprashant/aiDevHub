@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Copy, Check } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card, TextArea, Input } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -135,8 +135,8 @@ export const DSAHelper: React.FC = () => {
             {loading ? (
               <LoadingSkeleton lines={8} />
             ) : response ? (
-              <div className="prose prose-invert max-w-none">
-                <ReactMarkdown>{response}</ReactMarkdown>
+              <div>
+                <Markdown>{response}</Markdown>
               </div>
             ) : (
               <EmptyState

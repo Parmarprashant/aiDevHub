@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Copy, Check, Download } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card, Input, TextArea } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -142,8 +142,8 @@ Use markdown formatting. Make it professional and startup-quality.`;
             {loading ? (
               <LoadingSkeleton lines={8} />
             ) : readme ? (
-              <div className="prose prose-invert max-w-none">
-                <ReactMarkdown>{readme}</ReactMarkdown>
+              <div>
+                <Markdown>{readme}</Markdown>
               </div>
             ) : (
               <EmptyState

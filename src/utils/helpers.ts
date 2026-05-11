@@ -42,6 +42,17 @@ export const validateAPIKey = (key: string): boolean => {
   return key.length > 0 && key.trim().length > 0;
 };
 
+export const getErrorMessage = (
+  error: unknown,
+  fallback: string = 'Something went wrong. Please try again.'
+): string => {
+  if (error instanceof Error && error.message.trim()) {
+    return error.message;
+  }
+
+  return fallback;
+};
+
 export const parseLanguage = (filename: string): string => {
   const ext = filename.split('.').pop()?.toLowerCase() || '';
   const languageMap: Record<string, string> = {

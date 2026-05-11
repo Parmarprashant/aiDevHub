@@ -13,7 +13,7 @@ import {
   Database,
   Settings,
 } from 'lucide-react';
-import { useAppStore } from '../store/appStore';
+import { useAppStore } from '../../store/appStore';
 
 const navItems = [
   { label: 'Dashboard', href: '/', icon: Home },

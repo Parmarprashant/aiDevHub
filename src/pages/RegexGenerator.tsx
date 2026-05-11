@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Regex, Copy, Check } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card, TextArea } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -200,8 +200,8 @@ Format:
             {loading ? (
               <LoadingSkeleton lines={8} />
             ) : explanation ? (
-              <div className="prose prose-invert max-w-none">
-                <ReactMarkdown>{explanation}</ReactMarkdown>
+              <div>
+                <Markdown>{explanation}</Markdown>
               </div>
             ) : (
               <EmptyState

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Trash2, Copy, Check } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+import { Markdown } from '../components/ui/Markdown';
 import { Card } from '../components/ui/Form';
 import { Button } from '../components/ui/Button';
 import { LoadingSkeleton, EmptyState } from '../components/ui/Common';
@@ -157,10 +157,8 @@ export const Chatbot: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-start gap-2">
-                      <div className="flex-1">
-                        <ReactMarkdown className="text-sm prose prose-invert max-w-none">
-                          {message.content}
-                        </ReactMarkdown>
+                      <div className="flex-1 text-sm">
+                        <Markdown>{message.content}</Markdown>
                       </div>
                       {message.role === 'assistant' && (
                         <button
@@ -186,10 +184,8 @@ export const Chatbot: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex justify-start"
               >
-                <div className="glass-card max-w-xs lg:max-w-md px-4 py-3 rounded-lg">
-                  <ReactMarkdown className="text-sm prose prose-invert max-w-none">
-                    {streamingText}
-                  </ReactMarkdown>
+                <div className="glass-card max-w-xs lg:max-w-md px-4 py-3 rounded-lg text-sm">
+                  <Markdown>{streamingText}</Markdown>
                   <div className="flex gap-1 mt-2">
                     {[0, 1, 2].map((i) => (
                       <div
