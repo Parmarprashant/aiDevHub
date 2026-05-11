@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-primary text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-accent hover:bg-cyan-500 text-white font-medium transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 text-white font-medium transition-all duration-200 border border-white/10;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 rounded-lg bg-secondary/50 border border-white/10 text-white placeholder-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+  }
+}
